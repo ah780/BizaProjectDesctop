@@ -14,7 +14,7 @@ namespace PizzaProject
     {
 
         OrderForm parentForm;
-        public SumaryFrame (OrderForm form, string size , string crustType , string topping , double price , string whereToEat)
+        public SumaryFrame (OrderForm form, string size , string crustType , string topping , string price , string whereToEat)
         {
             InitializeComponent();
 
@@ -22,7 +22,7 @@ namespace PizzaProject
 
             labelCrustSummay.Text = crustType;
             labelSizeSummary.Text = size;
-            labelTotalPriceSummary.Text = "$" + price.ToString("F2");
+            labelTotalPriceSummary.Text = "$" + price;
             labelWhereToEatSumary.Text = whereToEat;
             labelToppingsSummary.Text = topping;
         }
@@ -40,6 +40,7 @@ namespace PizzaProject
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
+            parentForm.EnableOrderAgain();
             this.Close();
         }
     }

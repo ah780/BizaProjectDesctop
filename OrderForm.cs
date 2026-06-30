@@ -14,45 +14,10 @@ namespace PizzaProject
     public partial class OrderForm: Form
     {
 
-        enum enCrustPrices
-        {
-            thin = 5,
-            thick = 10
-        }
-
-        enum enSizePrices
-        {
-            small = 5,
-            medium = 10,
-            large = 15
-        }
-
-        enum enToppingPrices
-        {
-            
-            mushrooms = 3,
-            onions = 3,
-            extraCheese = 3,
-            greenPeppers = 3,
-            olives = 3,
-            tomatoes = 3,
-        }
-
-        enum enEatInOut
-        {
-            eatIn = 5,
-            takeOut = 0,
-        }
-
-        
-        double price = 0.0 ;
-
-
+       
         public OrderForm()
         {
             InitializeComponent();
-
-            labelTotalPrice.Text = price.ToString();
 
             groupBox1.Parent = pictureBox1;
             groupBox1.BackColor = Color.Transparent;
@@ -71,109 +36,226 @@ namespace PizzaProject
 
         }
 
-        private void radSizelarge_CheckedChanged(object sender, EventArgs e)
+        private void updateSize()
         {
-            
-            if(radSizelarge.Checked)
+
+            UpdateTotalPrice();
+            if (radSizelarge.Checked)
             {
                 labelSize.Text = "Large";
-                price += enSizePrices.large.GetHashCode();
-
             }
-            else
+            if (radSizeMid.Checked)
             {
-                labelSize.Text = "";
-                price -= enSizePrices.large.GetHashCode();
+                labelSize.Text = "Medium";
             }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+
+            if (radioSizeSmall.Checked)
+            {
+                labelSize.Text = "Small";
+            }
+        }
+
+        private void updateCrustType()
+        {
+            UpdateTotalPrice();
 
 
+            if (radThinCrust.Checked)
+            {
+                labelCrustType.Text = "Thin";
+            }
+            if (radThikCrust.Checked)
+            {
+                labelCrustType.Text = "Thick";
+            }
+        }
+
+        void updateInOut()
+        {
+
+            if(radEatIn.Checked)
+            {
+                labelWhereToEat.Text = "Eat In";
+            }
+            if (radTakeAway.Checked)
+            {
+                labelWhereToEat.Text = "Take Away";
+            }   
+        }
+
+        private void updateToping()
+        {
+
+            UpdateTotalPrice();
+
+            string tooping = "";
+
+            if (chkExtraChees.Checked)
+            {
+                tooping += "Extra Cheese,\n";
+            }
+           
+
+            if (chkOlives.Checked)
+            {
+                tooping += "Olives, \n";
+            }
+           
+
+            if (chkOlives.Checked)
+            {
+                tooping += "Onions,\n ";
+            } 
+
+            
+
+            if (chkMurshrooms.Checked)
+            {
+                tooping += "Mushrooms,\n ";
+            }
+            
+
+            if (chkTomatos.Checked)
+            {
+                tooping += "Tomatoes,\n ";
+               
+            }
+           
+
+            if (chkGreenPeppers.Checked)
+            {
+                tooping += "Green Peppers, \n";
+              
+            }
+
+            labelTopping.Text = tooping;
+        }
+
+        private float CalculateCrustPrice()
+        {
+            if (radThinCrust.Checked)
+            {
+                return Convert.ToSingle(radThinCrust.Tag);
+            }
+            if (radThikCrust.Checked)
+            {
+                return Convert.ToSingle(radThikCrust.Tag);
+            }
+            return 0.0f;
+        }
+
+        private float calculateToppingPrice()
+        {
+
+            float price = 0.0f;
+
+            if(chkExtraChees.Checked)
+            {
+                price += Convert.ToSingle(chkExtraChees.Tag);
+            }
+
+            if(chkOlives.Checked)
+            {
+                price += Convert.ToSingle(chkOlives.Tag);
+            }
+
+            if(chkOnin.Checked)
+            {
+                price += Convert.ToSingle(chkOnin.Tag);
+            }
+
+            if (chkMurshrooms.Checked)
+            {
+                price += Convert.ToSingle(chkMurshrooms.Tag);
+            }
+
+            if (chkTomatos.Checked)
+            {
+                price += Convert.ToSingle(chkTomatos.Tag);
+            }
+
+            if (chkGreenPeppers.Checked)
+            {
+                price += Convert.ToSingle(chkGreenPeppers.Tag);
+            }
+
+            return price;
+        }
+
+        private float calculateSizePrice()
+        {
+
+           if(radSizelarge.Checked)
+           {
+                return Convert.ToSingle(radSizelarge.Tag);
+           }
+
+           if(radSizeMid.Checked)
+           {
+                return Convert.ToSingle(radSizeMid.Tag);
+           }
+
+           if(radioSizeSmall.Checked)
+           {
+                return Convert.ToSingle(radioSizeSmall.Tag);
+           }
+            return 0.0f;
+        }
+
+        private float CalculateTotalPrice()
+        {
+
+            return calculateSizePrice() + calculateToppingPrice() + CalculateCrustPrice();
+
+        }
+
+        void UpdateTotalPrice()
+        {
+            labelTotalPrice.Text = CalculateTotalPrice().ToString("F2") + " $";
+        }
+
+
+        private void radSizelarge_CheckedChanged(object sender, EventArgs e)
+        {
+
+            updateSize();
         }
 
         private void radSizeMid_CheckedChanged(object sender, EventArgs e)
         {
 
-            if(radSizeMid.Checked)
-            {
-                labelSize.Text = "Medium";
-                price += enSizePrices.medium.GetHashCode();
-            }
-            else
-            {
-                labelSize.Text = "";
-                price -= enSizePrices.medium.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
-
-
+            updateSize();
         }
 
         private void radioSizeSmall_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (radioSizeSmall.Checked)
-            {
-                labelSize.Text = "Small";
-                price += enSizePrices.small.GetHashCode();
-            }
-            else
-            {
-                labelSize.Text = "";
-                price -= enSizePrices.small.GetHashCode();
-
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
-
+            updateSize();
         }
 
         private void radThinCrust_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (radThinCrust.Checked)
-            {
-                labelCrustType.Text = "Thin";
-                price += enCrustPrices.thin.GetHashCode();
-            }
-            else
-            {
-                labelCrustType.Text = "";
-                price -= enCrustPrices.thin.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+            updateCrustType();
+
 
         }
 
         private void radThikCrust_CheckedChanged(object sender, EventArgs e)
         {
 
-            if(radThikCrust.Checked)
-            {
-                labelCrustType.Text = "Thick";
-                price += enCrustPrices.thick.GetHashCode();
-            }
-            else
-            {
-                labelCrustType.Text = "";
-                price -= enCrustPrices.thick.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+            updateCrustType();
+
+            
+
 
         }
 
         private void chkExtraChees_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (chkExtraChees.Checked)
-            {
-                labelTopping.Text += "Extra Cheese,\n";
-                price += enToppingPrices.extraCheese.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Extra Cheese, ", "");
-                price -= enToppingPrices.extraCheese.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+            updateToping();
+       
 
 
         }
@@ -181,35 +263,17 @@ namespace PizzaProject
         private void chkOlives_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (chkOlives.Checked)
-            {
-
-                labelTopping.Text += "Olives, \n";
-                price += enToppingPrices.olives.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Olives, ", "");
-                price -= enToppingPrices.olives.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
-
+            updateToping();
+           
         }
 
         private void chkOnin_CheckedChanged(object sender, EventArgs e)
         {
 
-            if(chkOlives.Checked)
-            {
-                labelTopping.Text += "Onions,\n ";
-                price += enToppingPrices.onions.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Onions, ", "");
-                price -= enToppingPrices.onions.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+            updateToping();
+
+           
+
 
 
         }
@@ -217,19 +281,10 @@ namespace PizzaProject
         private void chkMurshrooms_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (chkMurshrooms.Checked)
-            {
-                labelTopping.Text += "Mushrooms,\n ";
-                price += enToppingPrices.mushrooms.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Mushrooms, ", "");
-                price -= enToppingPrices.mushrooms.GetHashCode();
+            updateToping();
 
-            }
 
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+
 
         }
 
@@ -237,73 +292,38 @@ namespace PizzaProject
         {
 
 
-            if (chkTomatos.Checked)
-            {
-                labelTopping.Text += "Tomatoes,\n ";
-                price += enToppingPrices.tomatoes.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Tomatoes, ", "");
-                price -= enToppingPrices.tomatoes.GetHashCode();
+            updateToping();
 
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+          
+
 
         }
 
         private void chkGreenPeppers_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (chkGreenPeppers.Checked)
-            {
+            updateToping();
 
+            
 
-                labelTopping.Text += "Green Peppers, \n";
-                price += enToppingPrices.greenPeppers.GetHashCode();
-            }
-            else
-            {
-                labelTopping.Text = labelTopping.Text.Replace("Green Peppers, ", "");
-                price -= enToppingPrices.greenPeppers.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
 
         }
 
         private void radEatIn_CheckedChanged(object sender, EventArgs e)
         {
 
-            if(radEatIn.Checked)
-            {
-                labelWhereToEat.Text = "Eat In";
-                price += enEatInOut.eatIn.GetHashCode();
-            }
+            updateInOut();
+            
 
-            else
-            {
-                labelWhereToEat.Text = "";
-                price -= enEatInOut.eatIn.GetHashCode();
-            }
-            labelTotalPrice.Text = price.ToString("F2") + " $";
 
         }
 
         private void radTakeAway_CheckedChanged(object sender, EventArgs e)
         {
 
-            if (radTakeAway.Checked)
-            {
-                labelWhereToEat.Text = "Take Away";
-                price += enEatInOut.takeOut.GetHashCode();
-            }
-            else
-            {
-                labelWhereToEat.Text = "";
-                price -= enEatInOut.takeOut.GetHashCode();
-            }
+            updateInOut();
+           
 
-            labelTotalPrice.Text = price.ToString("F2") + " $";
 
         }
 
@@ -325,16 +345,26 @@ namespace PizzaProject
             radSizelarge.Checked = false;
             radSizeMid.Checked = false;
 
-
-
-            price = 0.0;
-            labelTotalPrice.Text = price.ToString("F2") + " $";
+            UpdateTotalPrice();
             labelTopping.Text = ""; 
             labelSize.Text = "";
             labelWhereToEat.Text = "";
             labelCrustType.Text = "";
         }
 
+        private void OrderForm_Load(object sender , EventArgs e)
+        {
+            UpdateOrderSummary();
+        }
+
+
+        void UpdateOrderSummary()
+        {
+            updateCrustType();
+            updateInOut();
+            updateSize();
+            updateToping();
+        }
        
 
         private void btnOrder_Click(object sender, EventArgs e)
@@ -355,14 +385,11 @@ namespace PizzaProject
                 groupBox4.Enabled = false;
                 groupBox5.Enabled = false;
                 
-                SumaryFrame frame = new SumaryFrame(this,labelSize.Text , labelCrustType.Text , labelTopping.Text , price , labelWhereToEat.Text);
+                SumaryFrame frame = new SumaryFrame(this,labelSize.Text , labelCrustType.Text , labelTopping.Text , labelTotalPrice.Text , labelWhereToEat.Text);
 
-                frame.Show();
-
+                frame.ShowDialog();
 
             }
-
-
         }
         public void EnableOrderAgain()
         {

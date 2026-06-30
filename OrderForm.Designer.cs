@@ -103,6 +103,7 @@
             this.radioSizeSmall.Size = new System.Drawing.Size(100, 33);
             this.radioSizeSmall.TabIndex = 2;
             this.radioSizeSmall.TabStop = true;
+            this.radioSizeSmall.Tag = "10";
             this.radioSizeSmall.Text = "small";
             this.radioSizeSmall.UseVisualStyleBackColor = true;
             this.radioSizeSmall.CheckedChanged += new System.EventHandler(this.radioSizeSmall_CheckedChanged);
@@ -115,6 +116,7 @@
             this.radSizeMid.Size = new System.Drawing.Size(81, 33);
             this.radSizeMid.TabIndex = 1;
             this.radSizeMid.TabStop = true;
+            this.radSizeMid.Tag = "20";
             this.radSizeMid.Text = "mid";
             this.radSizeMid.UseVisualStyleBackColor = true;
             this.radSizeMid.CheckedChanged += new System.EventHandler(this.radSizeMid_CheckedChanged);
@@ -127,6 +129,7 @@
             this.radSizelarge.Size = new System.Drawing.Size(98, 33);
             this.radSizelarge.TabIndex = 0;
             this.radSizelarge.TabStop = true;
+            this.radSizelarge.Tag = "30";
             this.radSizelarge.Text = "large";
             this.radSizelarge.UseVisualStyleBackColor = true;
             this.radSizelarge.CheckedChanged += new System.EventHandler(this.radSizelarge_CheckedChanged);
@@ -155,7 +158,7 @@
             this.chkGreenPeppers.Name = "chkGreenPeppers";
             this.chkGreenPeppers.Size = new System.Drawing.Size(217, 33);
             this.chkGreenPeppers.TabIndex = 5;
-            this.chkGreenPeppers.Tag = "6";
+            this.chkGreenPeppers.Tag = "3";
             this.chkGreenPeppers.Text = "Green Peppers";
             this.chkGreenPeppers.UseVisualStyleBackColor = true;
             this.chkGreenPeppers.CheckedChanged += new System.EventHandler(this.chkGreenPeppers_CheckedChanged);
@@ -167,7 +170,7 @@
             this.chkOlives.Name = "chkOlives";
             this.chkOlives.Size = new System.Drawing.Size(113, 33);
             this.chkOlives.TabIndex = 4;
-            this.chkOlives.Tag = "2";
+            this.chkOlives.Tag = "3";
             this.chkOlives.Text = "Olives";
             this.chkOlives.UseVisualStyleBackColor = true;
             this.chkOlives.CheckedChanged += new System.EventHandler(this.chkOlives_CheckedChanged);
@@ -179,7 +182,7 @@
             this.chkOnin.Name = "chkOnin";
             this.chkOnin.Size = new System.Drawing.Size(109, 33);
             this.chkOnin.TabIndex = 3;
-            this.chkOnin.Tag = "4";
+            this.chkOnin.Tag = "3";
             this.chkOnin.Text = "Onion";
             this.chkOnin.UseVisualStyleBackColor = true;
             this.chkOnin.CheckedChanged += new System.EventHandler(this.chkOnin_CheckedChanged);
@@ -203,7 +206,7 @@
             this.chkTomatos.Name = "chkTomatos";
             this.chkTomatos.Size = new System.Drawing.Size(141, 33);
             this.chkTomatos.TabIndex = 1;
-            this.chkTomatos.Tag = "5";
+            this.chkTomatos.Tag = "3";
             this.chkTomatos.Text = "Tomatos";
             this.chkTomatos.UseVisualStyleBackColor = true;
             this.chkTomatos.CheckedChanged += new System.EventHandler(this.chkTomatos_CheckedChanged);
@@ -215,7 +218,7 @@
             this.chkExtraChees.Name = "chkExtraChees";
             this.chkExtraChees.Size = new System.Drawing.Size(178, 33);
             this.chkExtraChees.TabIndex = 0;
-            this.chkExtraChees.Tag = "1";
+            this.chkExtraChees.Tag = "3";
             this.chkExtraChees.Text = "Extra Chess";
             this.chkExtraChees.UseVisualStyleBackColor = true;
             this.chkExtraChees.CheckedChanged += new System.EventHandler(this.chkExtraChees_CheckedChanged);
@@ -241,6 +244,7 @@
             this.radTakeAway.Size = new System.Drawing.Size(163, 33);
             this.radTakeAway.TabIndex = 1;
             this.radTakeAway.TabStop = true;
+            this.radTakeAway.Tag = "0";
             this.radTakeAway.Text = "Take away";
             this.radTakeAway.UseVisualStyleBackColor = true;
             this.radTakeAway.CheckedChanged += new System.EventHandler(this.radTakeAway_CheckedChanged);
@@ -254,6 +258,7 @@
             this.radEatIn.Size = new System.Drawing.Size(104, 33);
             this.radEatIn.TabIndex = 0;
             this.radEatIn.TabStop = true;
+            this.radEatIn.Tag = "0";
             this.radEatIn.Text = "Eat in";
             this.radEatIn.UseVisualStyleBackColor = true;
             this.radEatIn.CheckedChanged += new System.EventHandler(this.radEatIn_CheckedChanged);
@@ -397,6 +402,7 @@
             this.radThikCrust.Size = new System.Drawing.Size(89, 33);
             this.radThikCrust.TabIndex = 1;
             this.radThikCrust.TabStop = true;
+            this.radThikCrust.Tag = "5";
             this.radThikCrust.Text = "Thik";
             this.radThikCrust.UseVisualStyleBackColor = true;
             this.radThikCrust.CheckedChanged += new System.EventHandler(this.radThikCrust_CheckedChanged);
@@ -409,6 +415,7 @@
             this.radThinCrust.Size = new System.Drawing.Size(90, 33);
             this.radThinCrust.TabIndex = 0;
             this.radThinCrust.TabStop = true;
+            this.radThinCrust.Tag = "0";
             this.radThinCrust.Text = "Thin";
             this.radThinCrust.UseVisualStyleBackColor = true;
             this.radThinCrust.CheckedChanged += new System.EventHandler(this.radThinCrust_CheckedChanged);
